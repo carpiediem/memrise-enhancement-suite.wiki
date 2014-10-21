@@ -744,6 +744,91 @@ GET http://www.memrise.com/api/mem/get/?mem_id=84882
     }
 }
 ```
+## /api/user/get
+Returns ...
+### Parameters
+none
+### Example Request
+```
+GET http://www.memrise.com/api/user/get/?user_id=32
+```
+### Example Response
+```
+{
+    "user": {
+        "username": "BenWhately",
+        "photo_small": "http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/benwhately_121214_1713_55.png",
+        "current_follows": false,
+        "is_authenticated": true,
+        "photo": "http://static.memrise.com/uploads/profiles/benwhately_121214_1713_55.png",
+        "num_followers": 5051,
+        "num_things_flowered": 6279,
+        "is_staff": true,
+        "follows_current": false,
+        "id": 32,
+        "url": "/user/BenWhately/",
+        "photo_large": "http://d2rhekw5qr4gcj.cloudfront.net/img/400sqf/from/uploads/profiles/benwhately_121214_1713_55.png",
+        "email": "ben@memrise.com",
+        "leaderboard_name": "BenWhately",
+        "num_following": 23
+    }
+}
+```
+## /
+Returns ...
+### Parameters
+none
+### Example Request
+```
+GET http://www.memrise.com/
+```
+### Example Response
+```
+```
+## /
+Returns ...
+### Parameters
+none
+### Example Request
+```
+GET http://www.memrise.com/
+```
+### Example Response
+```
+```
+## /
+Returns ...
+### Parameters
+none
+### Example Request
+```
+GET http://www.memrise.com/
+```
+### Example Response
+```
+```
+## /
+Returns ...
+### Parameters
+none
+### Example Request
+```
+GET http://www.memrise.com/
+```
+### Example Response
+```
+```
+## /
+Returns ...
+### Parameters
+none
+### Example Request
+```
+GET http://www.memrise.com/
+```
+### Example Response
+```
+```
 ## /
 Returns ...
 ### Parameters
