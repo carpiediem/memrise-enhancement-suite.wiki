@@ -3,12 +3,12 @@ The Memrise API was designed for internal use only.  It currently has no limitat
 
 # Endpoints
 The following URLs provide access to Memrise data:
-* [/api/thing/get](#apithingget)
-* [/ajax/metrics/ltm_graph](#ajaxmetricsltm_graph)
-* [/ajax/metrics/fancy_tests_graph](/ajaxmetricsfancy_tests_graph)
-* [/ajax/metrics/learning_streak_graph](/ajaxmetricslearning_streak_graph)
-* []()
-* []()
+* [/api/thing/get](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#apithingget)
+* [/ajax/metrics/ltm_graph](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#ajaxmetricsltm_graph)
+* [/ajax/metrics/fancy_tests_graph](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#ajaxmetricsfancy_tests_graph)
+* [/ajax/metrics/learning_streak_graph](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#ajaxmetricslearning_streak_graph)
+* [](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#)
+* [](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#)
 
 ## /api/thing/get
 Returns the user-agnostic details of individual word, including values for each database column (e.g. word, definition, pronunciation, and audio), alternative & accepted variations, and a list of other things to be used in multiple choice questions.
