@@ -789,8 +789,10 @@ GET http://www.memrise.com/ajax/metrics/fancy_tests_graph/
 ## /ajax/session
 Returns ...
 ### Parameters
-course_id - 
-session_slug - 
+session_slug - A string specifying the type of session to be executed (e.g. grow, water_level, water_course, water_category)
+course_id - the integer corresponding with a specific Memrise course (only for grow, water_level, & water_course sessions)
+level_index - the integer corresponding with a specific level in the course (only for grow & water_level sessions)
+target_slug - a string specifying a category to be tested (only for water_category sessions)
 ### Example Request
 ```
 GET http://www.memrise.com/ajax/session/?course_id=12350&session_slug=water_course
@@ -900,9 +902,12 @@ course_id:12350
 }
 ```
 ## /api/mem/choose
-Returns ...
+Changes the mem assigned to a particular thing for the current user
 ### Parameters
-none
+thing_id - 
+column_a - 
+column_b - 
+mem_id - 
 ### Example Request
 ```
 POST http://www.memrise.com/api/mem/choose/
