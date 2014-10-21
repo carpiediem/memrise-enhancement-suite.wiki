@@ -1,12 +1,28 @@
 # Access
-The Memrise API was designed for internal use only.  It currently has no limitations on its use like authentication and rate limiting.  Please use the API responsibly to avoid overwhelming Memrise's servers.
+The Memrise API was designed for internal use only.  It currently has no limitations on its use like authentication and rate limiting.  However, many of the endpoints are only accessible if you are logged into a Memrise account on the same browser.  Please use the API responsibly to avoid overwhelming Memrise's servers.
 
 # Endpoints
-The following URLs provide access to Memrise data:
+Publicly-Available Data:
+* /api/pool/get
+* /api/course/get
 * [/api/thing/get](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#apithingget)
+* /api/user/get
+* /api/mem/get
+
+User-Specific Statistics:
+* /api/thing/stats
+* 
+* [/ajax/metrics/learning_streak_graph](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#ajaxmetricslearning_streak_graph)
 * [/ajax/metrics/ltm_graph](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#ajaxmetricsltm_graph)
 * [/ajax/metrics/fancy_tests_graph](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#ajaxmetricsfancy_tests_graph)
-* [/ajax/metrics/learning_streak_graph](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#ajaxmetricslearning_streak_graph)
+
+Session-Related Data:
+* 
+
+Making Changes to Memrise:
+* 
+
+
 * [](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#)
 * [](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#)
 
@@ -774,49 +790,240 @@ GET http://www.memrise.com/api/user/get/?user_id=32
     }
 }
 ```
+## /ajax/session
+Returns ...
+### Parameters
+none
+### Example Request
+```
+GET http://www.memrise.com/ajax/session/?course_id=12350&session_slug=water_course
+```
+### Example Response
+```
+{
+    "boxes": [{
+        "water_me": "true",
+        "column_a": 2,
+        "thing_id": 5530669,
+        "column_b": 1,
+        "template": "sentinel"
+    },
+    ...
+    {
+        "water_me": "true",
+        "column_a": 3,
+        "thing_id": 5530786,
+        "column_b": 1,
+        "template": "sentinel"
+    }],
+    "session": {
+        "course_id": 12350,
+        "course": {...},
+        "slug": "water_course",
+        "updates_scheduling": true
+    },
+    "thinguser_course_ids": {},
+    "mems": {
+        "5530786": {
+            "1510084": {...}
+        },
+        ...
+    },
+    "success": true,
+    "thingusers": [{
+        "ignored": false,
+        "next_date": "2014-09-08T04:23:36",
+        "thing_id": 5530669,
+        "growth_level": 17,
+        "current_streak": 4,
+        "total_correct": 17,
+        "column_b": 1,
+        "column_a": 2,
+        "total_incorrect": 1,
+        "mem_id": 84882,
+        "user_id": 31715,
+        "interval": 180.0,
+        "last_date": "2014-03-12T04:23:36",
+        "created_date": "2012-03-18T18:18:00"
+    },  ... ],
+    "pools": {...},
+    "things": {
+        "5530786": {...},
+        "18257605": {...},
+        "5530669": {...},
+        "5530868": {...},
+        "34942014": {...},
+        "5530775": {...},
+        "5530964": {...},
+        "5530906": {...},
+        "17387198": {...},
+        "5530693": {...}
+    }
+}
+```
+## /api/course/get
+Returns ...
+### Parameters
+none
+### Example Request
+```
+GET http://www.memrise.com/api/course/get/?course_id=12350
+```
+### Example Response
+```
+{
+    "course": {
+        "photo_small": "http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/course_photos/EM2.png",
+        "description": "Vocabulary from a language school in Hong Kong: http://ecgroup.com.hk/page.php?id=em-course_levels",
+        "creator": {...},
+        "photo": "http://static.memrise.com/uploads/course_photos/EM2.png",
+        "levels": [{
+            "index": 1,
+            "kind": 1,
+            "title": "B1L1 Voc. (Translation)",
+            "url": "/course/12350/executive-mandarin/1/",
+            "pool_id": 13535,
+            "column_b": 1,
+            "column_a": 2,
+            "course_id": 12350,
+            "id": 128791
+        },
+        ...
+        {
+            "index": 118,
+            "kind": 1,
+            "title": "B3L8 (Pronunciation)",
+            "url": "/course/12350/executive-mandarin/118/",
+            "pool_id": 13535,
+            "column_b": 1,
+            "column_a": 2,
+            "course_id": 12350,
+            "id": 1897782
+        }],
+        "num_levels": 118,
+        "id": 12350,
+        "num_things": 2572,
+        "target": {
+            "index": 1044,
+            "name": "Chinese",
+            "photo": "http://static.memrise.com/uploads/category_photos/DemoFlags-01.png",
+            "slug": "chinese-4",
+            "parent_id": 612,
+            "id": 547
+        },
+        "num_learners": 44,
+        "name": "Executive Mandarin",
+        "url": "/course/12350/executive-mandarin/",
+        "photo_large": "http://d2rhekw5qr4gcj.cloudfront.net/img/400sqf/from/uploads/course_photos/EM2.png",
+        "price_in_cents": 0,
+        "slug": "executive-mandarin",
+        "source": {
+            "index": 1051,
+            "name": "English",
+            "photo": "http://static.memrise.com/uploads/language_photos/Flags_EnglandUSA.png",
+            "slug": "english",
+            "parent_id": 578,
+            "id": 6
+        }
+    }
+}
+```
+## /api/level/get
+Returns ...
+### Parameters
+none
+### Example Request
+```
+GET http://www.memrise.com/api/level/get/?level_id=1897782
+```
+### Example Response
+```
+{
+    "level": {
+        "index": 118,
+        "kind": 1,
+        "title": "B3L8 (Pronunciation)",
+        "url": "/course/12350/executive-mandarin/118/",
+        "pool_id": 13535,
+        "column_b": 1,
+        "column_a": 2,
+        "course_id": 12350,
+        "id": 1897782
+    }
+}
+```
 ## /
 Returns ...
 ### Parameters
 none
 ### Example Request
 ```
-GET http://www.memrise.com/
+GET http://www.memrise.com/api/pool/get/?pool_id=13535
 ```
 ### Example Response
 ```
-```
-## /
-Returns ...
-### Parameters
-none
-### Example Request
-```
-GET http://www.memrise.com/
-```
-### Example Response
-```
-```
-## /
-Returns ...
-### Parameters
-none
-### Example Request
-```
-GET http://www.memrise.com/
-```
-### Example Response
-```
-```
-## /
-Returns ...
-### Parameters
-none
-### Example Request
-```
-GET http://www.memrise.com/
-```
-### Example Response
-```
+{
+    "pool": {
+        "can_curate": true,
+        "name": "Mandarin",
+        "can_moderate": true,
+        "attributes": {
+            "1": {
+                "kind": "text",
+                "show_at_tests": true,
+                "label": "Part of Speech"
+            },
+            "4": {
+                "kind": "text",
+                "show_at_tests": false,
+                "label": "Measure Word"
+            }
+        },
+        "id": 13535,
+        "columns": {
+            "1": {
+                "kind": "text",
+                "typing_disabled": true,
+                "typing_strict": false,
+                "label": "Word",
+                "always_show": true,
+                "classes": ["bigger"],
+                "keyboard": "",
+                "tapping_disabled": false
+            },
+            "2": {
+                "kind": "text",
+                "typing_disabled": true,
+                "typing_strict": false,
+                "label": "Definition",
+                "always_show": true,
+                "classes": [],
+                "keyboard": "",
+                "tapping_disabled": true
+            },
+            "3": {
+                "kind": "text",
+                "typing_disabled": true,
+                "typing_strict": false,
+                "label": "Pronunciation",
+                "always_show": true,
+                "classes": [],
+                "keyboard": "",
+                "tapping_disabled": true
+            },
+            "4": {
+                "kind": "audio",
+                "typing_disabled": false,
+                "typing_strict": false,
+                "label": "Audio",
+                "always_show": false,
+                "classes": [],
+                "keyboard": "",
+                "tapping_disabled": false
+            }
+        }
+    }
+}
 ```
 ## /
 Returns ...
