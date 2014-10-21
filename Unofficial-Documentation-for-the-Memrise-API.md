@@ -14,7 +14,9 @@ Publicly-Available Data:
 User-Specific Statistics:
 * [/api/course/learning](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#apicourselearning)
 * [/api/category/learning](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#apicategorylearning)
+* [/ajax/user/mempals_following](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#ajaxusermempals_following)
 * [/ajax/leaderboard/mempals](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#ajaxleaderboardmempals)
+* [/ajax/level/editing_html](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#ajaxlevelediting_html)
 * [/api/thing/stats](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#apithingstats)
 * [/ajax/metrics/learning_streak_graph](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#ajaxmetricslearning_streak_graph)
 * [/ajax/metrics/ltm_graph](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#ajaxmetricsltm_graph)
@@ -520,6 +522,37 @@ GET http://www.memrise.com/api/category/learning/?with_num_ready_to_water=true
     }]
 }
 ```
+## /ajax/user/mempals_following
+Returns an array of all the Memrise users that a specified user is following.
+### Parameters
+user_id - an integer representing a specific user
+### Example Request
+```
+GET http://www.memrise.com/ajax/user/mempals_following/?user_id=31715
+```
+### Example Response
+```
+{
+    "following": [{
+        "username": "BenWhately",
+        "photo_small": "http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/benwhately_121214_1713_55.png",
+        "is_authenticated": true,
+        "photo": "http://static.memrise.com/uploads/profiles/benwhately_121214_1713_55.png",
+        "num_followers": 5051,
+        "num_things_flowered": 6279,
+        "is_staff": true,
+        "id": 32,
+        "url": "/user/BenWhately/",
+        "photo_large": "http://d2rhekw5qr4gcj.cloudfront.net/img/400sqf/from/uploads/profiles/benwhately_121214_1713_55.png",
+        "email": "ben@memrise.com",
+        "leaderboard_name": "BenWhately",
+        "num_following": 23,
+    },
+    ...
+    ],
+    "success": true
+}
+```
 ## /ajax/leaderboard/mempals
 Returns a string of HTML that can be used to render the [Mempal leaderboard](http://www.memrise.com/home/leaderboard/) (based on who the current user is following).
 ### Parameters
@@ -529,6 +562,21 @@ period - the time interval over which points are summed (e.g. "week", "month", "
 ### Example Request
 ```
 GET http://www.memrise.com/ajax/leaderboard/mempals/?how_many=50&row_template=full&period=week
+```
+### Example Response
+```
+{
+    "rendered": ... STRING OF HTML ...,
+    "success": true
+}
+```
+## /ajax/level/editing_html
+Returns a string of HTML that can be used to render the level editing page (including all things in the level).
+### Parameters
+level_id - an integer representing a specific level
+### Example Request
+```
+GET http://www.memrise.com/ajax/level/editing_html/?level_id=128791
 ```
 ### Example Response
 ```
