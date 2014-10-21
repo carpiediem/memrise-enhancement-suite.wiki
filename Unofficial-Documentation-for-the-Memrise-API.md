@@ -294,16 +294,455 @@ GET http://www.memrise.com/ajax/metrics/learning_streak_graph/
     "total_days_learned": 232
 }
 ```
+## /api/garden/register
+Submits the result of an answered question & returns details to be stored in the session dictionary.
+### Parameters
+none
+### Example Request
+```
+POST http://www.memrise.com/api/garden/register/
+thing_id:5530669
+column_a:2
+column_b:1
+box_template:multiple_choice
+score:1
+points:93
+update_scheduling:true
+time_spent:8025
+time_paused:0
+num_things_seen:1
+course_id:12350
+```
+### Example Response
+```
+{
+    "points": 93,
+    "thinguser": {
+        "ignored": false,
+        "next_date": "2015-04-19T13:48:25",
+        "thing_id": 5530669,
+        "growth_level": 18,
+        "current_streak": 5,
+        "total_correct": 18,
+        "column_b": 1,
+        "column_a": 2,
+        "total_incorrect": 1,
+        "mem_id": 84882,
+        "user_id": 31715,
+        "interval": 180,
+        "last_date": "2014-10-21T13:48:25",
+        "created_date": "2012-03-18T18:18:00"
+    }
+}
+```
+## /api/user/get
+Returns ...
+### Parameters
+user_id - an integer
+with_leaderboard - boolean
+### Example Request
+```
+GET http://www.memrise.com/api/user/get/?user_id=32&with_leaderboard=true
+```
+### Example Response
+```
+{
+    "user": {
+        "username": "BenWhately",
+        "photo_small": "http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/benwhately_121214_1713_55.png",
+        "current_follows": false,
+        "is_authenticated": true,
+        "photo": "http://static.memrise.com/uploads/profiles/benwhately_121214_1713_55.png",
+        "rank": "memonist",
+        "num_followers": 5051,
+        "num_things_flowered": 6279,
+        "is_staff": true,
+        "follows_current": false,
+        "id": 32,
+        "url": "/user/BenWhately/",
+        "photo_large": "http://d2rhekw5qr4gcj.cloudfront.net/img/400sqf/from/uploads/profiles/benwhately_121214_1713_55.png",
+        "email": "ben@memrise.com",
+        "leaderboard_name": "BenWhately",
+        "num_following": 23,
+        "leaderboard": {
+            "points_alltime": 3151852,
+            "points_day": 106722,
+            "points_month": 3845,
+            "points_week": 600
+        }
+    }
+}
+```
 ## /
+Returns ...
+### Parameters
+thing_id - 
+column_a - 
+column_b - 
+### Example Request
+```
+GET http://www.memrise.com/api/mem/get_many_for_thing/?thing_id=5530669&column_a=2&column_b=1
+```
+### Example Response
+```
+{
+    "mems": [{
+        "thumbs_upped": false,
+        "rating": 14,
+        "search_source": "",
+        "text_x_position": 0,
+        "image_original": "",
+        "text_size": 28,
+        "id": 84882,
+        "search_engine": "",
+        "can_edit": false,
+        "text_y_position": 0,
+        "author": {
+            "username": "BenWhately",
+            "photo_small": "http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/benwhately_121214_1713_55.png",
+            "is_authenticated": true,
+            "photo": "http://static.memrise.com/uploads/profiles/benwhately_121214_1713_55.png",
+            "num_followers": 5051,
+            "num_things_flowered": 6279,
+            "is_staff": true,
+            "id": 32,
+            "url": "/user/BenWhately/",
+            "photo_large": "http://d2rhekw5qr4gcj.cloudfront.net/img/400sqf/from/uploads/profiles/benwhately_121214_1713_55.png",
+            "email": "ben@memrise.com",
+            "leaderboard_name": "BenWhately",
+            "num_following": 23
+        },
+        "absolute_url": "/mem/84882/week-sun-for-the-last-day-of-the-week-rather-than/",
+        "image_output_url": "",
+        "text": "\"week - sun\" For the last day of the week, rather than being number seven, it is sometimes called \"Week Sun\". Quite like we call it SUN-day. SUNDAY. Week Sun. SUNDAY.",
+        "cre": "2010-11-12T05:35:55",
+        "flagged": false
+    },
+    ...
+    {
+        "thumbs_upped": false,
+        "rating": 1,
+        "search_source": "",
+        "text_x_position": 1,
+        "image_original": "",
+        "text_size": 28,
+        "id": 839073,
+        "search_engine": "Bing",
+        "can_edit": false,
+        "text_y_position": 0,
+        "author": {
+            "username": "Iamlearningmandarin",
+            "photo_small": "http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/Iamlearningmandarin_130504_1039_14.jpg",
+            "is_authenticated": true,
+            "photo": "http://static.memrise.com/uploads/profiles/Iamlearningmandarin_130504_1039_14.jpg",
+            "num_followers": 10,
+            "num_things_flowered": 189,
+            "is_staff": false,
+            "id": 1987154,
+            "url": "/user/Iamlearningmandarin/",
+            "photo_large": "http://d2rhekw5qr4gcj.cloudfront.net/img/400sqf/from/uploads/profiles/Iamlearningmandarin_130504_1039_14.jpg",
+            "email": "vick_gopinath@yahoo.com",
+            "leaderboard_name": "Iamlearningmandarin",
+            "num_following": 21
+        },
+        "absolute_url": "/mem/839073/qing-qi-ri/",
+        "image_output_url": "",
+        "text": "qing qi ri",
+        "cre": "2013-03-14T13:21:44",
+        "flagged": false
+    }]
+}
+```
+## /api/mem/choose
 Returns ...
 ### Parameters
 none
 ### Example Request
 ```
-GET http://www.memrise.com/
+POST http://www.memrise.com/api/mem/choose/
+thing_id:5530669
+column_a:2
+column_b:1
+mem_id:84882
 ```
 ### Example Response
 ```
+{
+    "mem": {
+        "rating": 14,
+        "search_source": "",
+        "text_x_position": 0,
+        "thing_id": 5530669,
+        "image_original": "",
+        "column_b": 0,
+        "column_a": 0,
+        "text_size": 28,
+        "id": 84882,
+        "pool": {...},
+        "search_engine": "",
+        "can_edit": false,
+        "text_y_position": 0,
+        "author": {...},
+        "absolute_url": "/mem/84882/week-sun-for-the-last-day-of-the-week-rather-than/",
+        "image_output_url": "",
+        "thing": {...},
+        "text": "\"week - sun\" For the last day of the week, rather than being number seven, it is sometimes called \"Week Sun\". Quite like we call it SUN-day. SUNDAY. Week Sun. SUNDAY.",
+        "cre": "2010-11-12T05:35:55"
+    },
+    "thinguser": {
+        "ignored": false,
+        "next_date": "2015-04-19T13:48:25",
+        "thing_id": 5530669,
+        "growth_level": 18,
+        "current_streak": 5,
+        "total_correct": 18,
+        "column_b": 1,
+        "column_a": 2,
+        "total_incorrect": 1,
+        "mem_id": 84882,
+        "user_id": 31715,
+        "interval": 180.0,
+        "last_date": "2014-10-21T13:48:25",
+        "created_date": "2012-03-18T18:18:00"
+    },
+    "success": true
+}
+```
+## /api/thing/stats
+Returns ...
+### Parameters
+thing_ids - 
+### Example Request
+```
+GET http://www.memrise.com/api/thing/stats/?thing_ids=[5530906,18257605,5530786,17387198,5530964,5530775,5530868,5530693,5530669,34942014]
+```
+### Example Response
+```
+{
+    "things": [{
+        "col_a_type": "text",
+        "col_b": "orange juice",
+        "col_b_type": "text",
+        "col_a": "\u6a59\u6c41",
+        "thing_id": 5530786,
+        "growth_level": 19,
+        "days_to_water": 1
+    }, {
+        "col_a_type": "text",
+        "col_b": "a time",
+        "col_b_type": "text",
+        "col_a": "\u904d",
+        "thing_id": 5530693,
+        "growth_level": 14,
+        "days_to_water": 119
+    }, 
+    ...
+    {
+        "col_a_type": "text",
+        "col_b": "wedding ceremony",
+        "col_b_type": "text",
+        "col_a": "\u5a5a\u793c",
+        "thing_id": 18257605,
+        "growth_level": 26,
+        "days_to_water": 1
+    }]
+}
+```
+## /ajax/session_end
+Returns ...
+### Parameters
+none
+### Example Request
+```
+POST http://www.memrise.com/ajax/session_end/
+session_params:{"course_id":"12350","session_slug":"water_course"}
+total_points:781
+accuracy_bonus:108
+```
+### Example Response
+```
+{
+    "next_action": {
+        "url": "/course/12350/executive-mandarin/garden/water/",
+        "text": "Continue watering (354)",
+        "activity": "water"
+    },
+    "recorded": true
+}
+```
+## /api/mem/get
+Returns ...
+### Parameters
+mem_id - 
+### Example Request
+```
+GET http://www.memrise.com/api/mem/get/?mem_id=84882
+```
+### Example Response
+```
+{
+    "mem": {
+        "rating": 14,
+        "search_source": "",
+        "text_x_position": 0,
+        "thing_id": 2883206,
+        "image_original": "",
+        "column_b": 0,
+        "column_a": 0,
+        "text_size": 28,
+        "id": 84882,
+        "pool": {
+            "can_curate": false,
+            "name": "Mandarin",
+            "can_moderate": false,
+            "attributes": {
+                "1": {
+                    "kind": "text",
+                    "show_at_tests": true,
+                    "label": "Part of Speech"
+                },
+                "2": {
+                    "kind": "text",
+                    "show_at_tests": false,
+                    "label": "Gender"
+                }
+            },
+            "id": 856,
+            "columns": {
+                "1": {
+                    "kind": "text",
+                    "typing_disabled": false,
+                    "typing_strict": false,
+                    "label": "Word",
+                    "always_show": false,
+                    "classes": [],
+                    "keyboard": "",
+                    "tapping_disabled": false
+                },
+                "2": {
+                    "kind": "text",
+                    "typing_disabled": false,
+                    "typing_strict": false,
+                    "label": "Definition",
+                    "always_show": false,
+                    "classes": [],
+                    "keyboard": "",
+                    "tapping_disabled": false
+                },
+                "3": {
+                    "kind": "text",
+                    "typing_disabled": false,
+                    "typing_strict": false,
+                    "label": "Pronunciation",
+                    "always_show": false,
+                    "classes": [],
+                    "keyboard": "",
+                    "tapping_disabled": false
+                },
+                "4": {
+                    "kind": "audio",
+                    "typing_disabled": false,
+                    "typing_strict": false,
+                    "label": "Audio",
+                    "always_show": false,
+                    "classes": [],
+                    "keyboard": "",
+                    "tapping_disabled": false
+                }
+            }
+        },
+        "search_engine": "",
+        "can_edit": false,
+        "text_y_position": 0,
+        "author": {
+            "username": "BenWhately",
+            "photo_small": "http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/benwhately_121214_1713_55.png",
+            "is_authenticated": true,
+            "photo": "http://static.memrise.com/uploads/profiles/benwhately_121214_1713_55.png",
+            "num_followers": 5051,
+            "num_things_flowered": 6279,
+            "is_staff": true,
+            "id": 32,
+            "url": "/user/BenWhately/",
+            "photo_large": "http://d2rhekw5qr4gcj.cloudfront.net/img/400sqf/from/uploads/profiles/benwhately_121214_1713_55.png",
+            "email": "ben@memrise.com",
+            "leaderboard_name": "BenWhately",
+            "num_following": 23
+        },
+        "absolute_url": "/mem/84882/week-sun-for-the-last-day-of-the-week-rather-than/",
+        "image_output_url": "",
+        "thing": {
+            "attributes": {
+                "1": {
+                    "val": "noun"
+                },
+                "2": {
+                    "val": ""
+                }
+            },
+            "creator_id": 32,
+            "id": 2883206,
+            "columns": {
+                "1": {
+                    "accepted": ["Xing Qi Ri "],
+                    "alts": [{
+                        "id": 1,
+                        "val": "_\u661f\u671f\u65e5"
+                    }],
+                    "typing_corrects": {
+                        "2": ["Xing Qi Qi ", "\u661f\u671f\u4e03", "\u661f\u671f\u5929", "Xing Qi Tian  (Xing Qi Ri )", "\u793c\u62dc\u5929", "Zhou Ri ", "Li Bai Ri ", "Xing Qi Ri (Xing Qi Tian )", "\u661f\u671f\u65e5(\u661f\u671f\u5929)", "\u661f\u671f\u5929 (\u661f\u671f\u65e5)", "Xing Qi Tian ", "Li Bai Tian ", "\u793c\u62dc\u65e5", "\u5468\u65e5"]
+                    },
+                    "val": "\u661f\u671f\u65e5",
+                    "choices": ["\u4f7f\u81ea\u52a8\u5316", "\u65b0\u4fee", "\u8d39\u5362\u6770\u57ce", "\u504f\u5dee\u8ba1", "\u53ef\u5438\u6536", "\u5954\u6cfb", "\u516b\u9762\u73b2\u73d1", "\u66ff\u5df4\u56e0", "\u77f3\u849c\u5c5e", "\u8349\u84bf\u8111"]
+                },
+                "2": {
+                    "accepted": [],
+                    "alts": [{
+                        "id": 1,
+                        "val": "_Sunday"
+                    }],
+                    "typing_corrects": {
+                        "1": ["x\u012bngq\u012br\u00ec", "xingqiri"]
+                    },
+                    "val": "Sunday",
+                    "choices": ["biomass", "atrocity", "precell", "Pepsi", "cassimere", "bleachery", "aqualung", "Bermuda", "malloy", "terrorism"]
+                },
+                "3": {
+                    "accepted": [],
+                    "alts": [],
+                    "typing_corrects": {
+                        "1": ["Sunday"],
+                        "2": ["li3 bai4 ri4", "xing1 qi1 tian1", "zhou1 ri4", "xing1qi1tian1 (xing1qi1ri4)", "li3 bai4 tian1"]
+                    },
+                    "val": "xing1 qi1 ri4",
+                    "choices": ["xiao1 yan2 tong4", "nian2 kuai4", "gan1 shi1 ji4", "ying4 xiang4 pi2", "nei4 qiang1 shi4", "ke3 chu3 cun2", "qian1 xi1", "hua2 ji1 zhe3", "fa1 xing2 fen1 shu3", "yu4 zhi4 zhi2"]
+                },
+                "4": {
+                    "accepted": [],
+                    "alts": [],
+                    "typing_corrects": {},
+                    "val": [{
+                        "url": "http://static.memrise.com/uploads/audio/13110807185538_24771_f6813.mp3",
+                        "id": 1
+                    }, {
+                        "url": "http://static.memrise.com/uploads/audio/32000101211113935.mp3",
+                        "id": 2
+                    }],
+                    "choices": [{
+                        "url": "http://static.memrise.com.s3.amazonaws.com/uploads/audio/13110807183909_26841_e0390.mp3",
+                        "id": 1
+                    }, {
+                        "url": "http://static.memrise.com.s3.amazonaws.com/uploads/audio/13110807182718_16643_8adf6.mp3",
+                        "id": 1
+                    }]
+                }
+            },
+            "pool_id": 856
+        },
+        "text": "\"week - sun\" For the last day of the week, rather than being number seven, it is sometimes called \"Week Sun\". Quite like we call it SUN-day. SUNDAY. Week Sun. SUNDAY.",
+        "cre": "2010-11-12T05:35:55"
+    }
+}
 ```
 ## /
 Returns ...
