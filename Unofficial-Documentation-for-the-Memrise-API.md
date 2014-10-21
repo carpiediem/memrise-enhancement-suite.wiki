@@ -29,9 +29,9 @@ Making Changes to Memrise:
 * [/ajax/session_end](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#ajaxsession_end)
 
 ## /api/pool/get
-Returns ...
+Returns information about a specific database of things (e.g. a language).
 ### Parameters
-none
+pool_id - an integer representing a specific pool
 ### Example Request
 ```
 GET http://www.memrise.com/api/pool/get/?pool_id=13535
@@ -102,9 +102,9 @@ GET http://www.memrise.com/api/pool/get/?pool_id=13535
 }
 ```
 ## /api/course/get
-Returns ...
+Returns information about a specific course.
 ### Parameters
-none
+course_id - an integer representing a specific Memrise course
 ### Example Request
 ```
 GET http://www.memrise.com/api/course/get/?course_id=12350
@@ -169,9 +169,9 @@ GET http://www.memrise.com/api/course/get/?course_id=12350
 }
 ```
 ## /api/level/get
-Returns ...
+Returns information about a specific level within a course.  This does not include a list of things in the level.  Column A indicates the column of the pool used for question prompts.  Column B indicates the column of the pool used for responses.
 ### Parameters
-none
+level_id - an integer representing a specific level
 ### Example Request
 ```
 GET http://www.memrise.com/api/level/get/?level_id=1897782
@@ -316,10 +316,10 @@ GET http://www.memrise.com/api/thing/get/?thing_id=5530602
 }
 ```
 ## /api/user/get
-Returns ...
+Returns information about a specific Memrise user.  This endpoint is a minor security breach, since it displays email addresses that would normally be hidden.
 ### Parameters
-user_id - an integer
-with_leaderboard - boolean
+user_id - an integer representing a specific user
+with_leaderboard - a boolean value that controls whether or not the number of points earned by the user is included in the response
 ### Example Request
 ```
 GET http://www.memrise.com/api/user/get/?user_id=32&with_leaderboard=true
@@ -354,9 +354,9 @@ GET http://www.memrise.com/api/user/get/?user_id=32&with_leaderboard=true
 }
 ```
 ## /api/mem/get
-Returns ...
+Returns information required to render a specific mem.
 ### Parameters
-mem_id - 
+mem_id - an integer representing a specific mem
 ### Example Request
 ```
 GET http://www.memrise.com/api/mem/get/?mem_id=84882
@@ -374,66 +374,7 @@ GET http://www.memrise.com/api/mem/get/?mem_id=84882
         "column_a": 0,
         "text_size": 28,
         "id": 84882,
-        "pool": {
-            "can_curate": false,
-            "name": "Mandarin",
-            "can_moderate": false,
-            "attributes": {
-                "1": {
-                    "kind": "text",
-                    "show_at_tests": true,
-                    "label": "Part of Speech"
-                },
-                "2": {
-                    "kind": "text",
-                    "show_at_tests": false,
-                    "label": "Gender"
-                }
-            },
-            "id": 856,
-            "columns": {
-                "1": {
-                    "kind": "text",
-                    "typing_disabled": false,
-                    "typing_strict": false,
-                    "label": "Word",
-                    "always_show": false,
-                    "classes": [],
-                    "keyboard": "",
-                    "tapping_disabled": false
-                },
-                "2": {
-                    "kind": "text",
-                    "typing_disabled": false,
-                    "typing_strict": false,
-                    "label": "Definition",
-                    "always_show": false,
-                    "classes": [],
-                    "keyboard": "",
-                    "tapping_disabled": false
-                },
-                "3": {
-                    "kind": "text",
-                    "typing_disabled": false,
-                    "typing_strict": false,
-                    "label": "Pronunciation",
-                    "always_show": false,
-                    "classes": [],
-                    "keyboard": "",
-                    "tapping_disabled": false
-                },
-                "4": {
-                    "kind": "audio",
-                    "typing_disabled": false,
-                    "typing_strict": false,
-                    "label": "Audio",
-                    "always_show": false,
-                    "classes": [],
-                    "keyboard": "",
-                    "tapping_disabled": false
-                }
-            }
-        },
+        "pool": {...},
         "search_engine": "",
         "can_edit": false,
         "text_y_position": 0,
@@ -447,11 +388,11 @@ GET http://www.memrise.com/api/mem/get/?mem_id=84882
 }
 ```
 ## /api/mem/get_many_for_thing
-Returns ...
+Returns an array of mems that are used to remember a specific thing.  
 ### Parameters
-thing_id - 
-column_a - 
-column_b - 
+thing_id - an integer representing a specific "thing" (e.g. word) in the Memrise database
+column_a - ignored by server (this could hypothetically be used to distinguish "definition" mems from "pronunciation" mems
+column_b - ignored by server (this could hypothetically be used to distinguish "definition" mems from "pronunciation" mems
 ### Example Request
 ```
 GET http://www.memrise.com/api/mem/get_many_for_thing/?thing_id=5530669&column_a=2&column_b=1
@@ -498,10 +439,108 @@ GET http://www.memrise.com/api/mem/get_many_for_thing/?thing_id=5530669&column_a
     }]
 }
 ```
-## /api/thing/stats
-Returns ...
+## /api/course/learning
+Returns details for an array of Memrise courses.  The IDs usually correspond to the courses in which the current user is enrolled.
 ### Parameters
-thing_ids - 
+course_ids[] - integers representing specific courses (optional; if none are listed, then all of the current user's courses are returned)
+with_progress - a boolean value that controls whether or not progress statistics for the current user are included in the response (default: false)
+### Example Request
+```
+GET http://www.memrise.com/api/course/learning/?course_ids[]=8451&course_ids[]=12350&course_ids[]=150701&course_ids[]=242&course_ids[]=983&course_ids[]=1190&course_ids[]=1165&with_progress=true
+```
+### Example Response
+```
+{
+    "courses": [{
+        "photo_small": "http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/course_photos/EM2.png",
+        "description": "Vocabulary from a language school in Hong Kong: http://ecgroup.com.hk/page.php?id=em-course_levels",
+        "photo": "http://static.memrise.com/uploads/course_photos/EM2.png",
+        "num_ready_to_water": 354,
+        "percent_complete": 98,
+        "num_levels": 118,
+        "id": 12350,
+        "num_things": 2572,
+        "num_learners": 44,
+        "name": "Executive Mandarin",
+        "url": "/course/12350/executive-mandarin/",
+        "photo_large": "http://d2rhekw5qr4gcj.cloudfront.net/img/400sqf/from/uploads/course_photos/EM2.png",
+        "price_in_cents": 0,
+        "slug": "executive-mandarin"
+    },
+    ...
+    {
+        "photo_small": "http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/iset_photos/flags-of-the-world-2_120226_2254_47.gif",
+        "description": "Learn the flags of the world.",
+        "photo": "http://static.memrise.com/uploads/iset_photos/flags-of-the-world-2_120226_2254_47.gif",
+        "num_ready_to_water": 30,
+        "percent_complete": 15,
+        "num_levels": 13,
+        "id": 13049,
+        "num_things": 194,
+        "num_learners": 653,
+        "name": "Flags of the World",
+        "url": "/course/13049/flags-of-the-world-3/",
+        "photo_large": "http://d2rhekw5qr4gcj.cloudfront.net/img/400sqf/from/uploads/iset_photos/flags-of-the-world-2_120226_2254_47.gif",
+        "price_in_cents": 0,
+        "slug": "flags-of-the-world-3"
+    }]
+}
+```
+## /api/category/learning
+Returns an array of all categories included among the current user's enrolled courses.
+### Parameters
+with_num_ready_to_water - a boolean value that controls whether or not progress statistics for the current user are included in the response (default: false)
+### Example Request
+```
+GET http://www.memrise.com/api/category/learning/?with_num_ready_to_water=true
+```
+### Example Response
+```
+{
+    "categories": [{
+        "index": 979,
+        "name": "Cantonese",
+        "num_courses": 2,
+        "photo": "http://static.memrise.com/uploads/category_photos/DemoFlags-01.png",
+        "slug": "cantonese",
+        "parent_id": 612,
+        "num_ready_to_water": 55,
+        "id": 548
+    },
+    ...
+    {
+        "index": 1045,
+        "name": "Russian",
+        "num_courses": 1,
+        "photo": "http://static.memrise.com/uploads/language_photos/DemoFlags-20_copy.png",
+        "slug": "russian",
+        "parent_id": 584,
+        "num_ready_to_water": 27,
+        "id": 10
+    }]
+}
+```
+## /ajax/leaderboard/mempals
+Returns a string of HTML that can be used to render the [Mempal leaderboard](http://www.memrise.com/home/leaderboard/) (based on who the current user is following).
+### Parameters
+how_many - an integer for the number of users to be included in the response
+row_template - the format of the list (e.g. "full", "mini")
+period - the time interval over which points are summed (e.g. "week", "month", "alltime")
+### Example Request
+```
+GET http://www.memrise.com/ajax/leaderboard/mempals/?how_many=50&row_template=full&period=week
+```
+### Example Response
+```
+{
+    "rendered": ... STRING OF HTML ...,
+    "success": true
+}
+```
+## /api/thing/stats
+Returns the current user's progress statistics for a list things.
+### Parameters
+thing_ids - an array of integers representing specific Memrise things
 ### Example Request
 ```
 GET http://www.memrise.com/api/thing/stats/?thing_ids=[5530906,18257605,5530786,17387198,5530964,5530775,5530868,5530693,5530669,34942014]
@@ -699,6 +738,78 @@ GET http://www.memrise.com/ajax/metrics/fancy_tests_graph/
     }]
 }
 ```
+## /ajax/session
+Returns ...
+### Parameters
+course_id - 
+session_slug - 
+### Example Request
+```
+GET http://www.memrise.com/ajax/session/?course_id=12350&session_slug=water_course
+```
+### Example Response
+```
+{
+    "boxes": [{
+        "water_me": "true",
+        "column_a": 2,
+        "thing_id": 5530669,
+        "column_b": 1,
+        "template": "sentinel"
+    },
+    ...
+    {
+        "water_me": "true",
+        "column_a": 3,
+        "thing_id": 5530786,
+        "column_b": 1,
+        "template": "sentinel"
+    }],
+    "session": {
+        "course_id": 12350,
+        "course": {...},
+        "slug": "water_course",
+        "updates_scheduling": true
+    },
+    "thinguser_course_ids": {},
+    "mems": {
+        "5530786": {
+            "1510084": {...}
+        },
+        ...
+    },
+    "success": true,
+    "thingusers": [{
+        "ignored": false,
+        "next_date": "2014-09-08T04:23:36",
+        "thing_id": 5530669,
+        "growth_level": 17,
+        "current_streak": 4,
+        "total_correct": 17,
+        "column_b": 1,
+        "column_a": 2,
+        "total_incorrect": 1,
+        "mem_id": 84882,
+        "user_id": 31715,
+        "interval": 180.0,
+        "last_date": "2014-03-12T04:23:36",
+        "created_date": "2012-03-18T18:18:00"
+    },  ... ],
+    "pools": {...},
+    "things": {
+        "5530786": {...},
+        "18257605": {...},
+        "5530669": {...},
+        "5530868": {...},
+        "34942014": {...},
+        "5530775": {...},
+        "5530964": {...},
+        "5530906": {...},
+        "17387198": {...},
+        "5530693": {...}
+    }
+}
+```
 ## /api/garden/register
 Submits the result of an answered question & returns details to be stored in the session dictionary.
 ### Parameters
@@ -815,171 +926,5 @@ accuracy_bonus:108
         "activity": "water"
     },
     "recorded": true
-}
-```
-## /ajax/session
-Returns ...
-### Parameters
-none
-### Example Request
-```
-GET http://www.memrise.com/ajax/session/?course_id=12350&session_slug=water_course
-```
-### Example Response
-```
-{
-    "boxes": [{
-        "water_me": "true",
-        "column_a": 2,
-        "thing_id": 5530669,
-        "column_b": 1,
-        "template": "sentinel"
-    },
-    ...
-    {
-        "water_me": "true",
-        "column_a": 3,
-        "thing_id": 5530786,
-        "column_b": 1,
-        "template": "sentinel"
-    }],
-    "session": {
-        "course_id": 12350,
-        "course": {...},
-        "slug": "water_course",
-        "updates_scheduling": true
-    },
-    "thinguser_course_ids": {},
-    "mems": {
-        "5530786": {
-            "1510084": {...}
-        },
-        ...
-    },
-    "success": true,
-    "thingusers": [{
-        "ignored": false,
-        "next_date": "2014-09-08T04:23:36",
-        "thing_id": 5530669,
-        "growth_level": 17,
-        "current_streak": 4,
-        "total_correct": 17,
-        "column_b": 1,
-        "column_a": 2,
-        "total_incorrect": 1,
-        "mem_id": 84882,
-        "user_id": 31715,
-        "interval": 180.0,
-        "last_date": "2014-03-12T04:23:36",
-        "created_date": "2012-03-18T18:18:00"
-    },  ... ],
-    "pools": {...},
-    "things": {
-        "5530786": {...},
-        "18257605": {...},
-        "5530669": {...},
-        "5530868": {...},
-        "34942014": {...},
-        "5530775": {...},
-        "5530964": {...},
-        "5530906": {...},
-        "17387198": {...},
-        "5530693": {...}
-    }
-}
-```
-## /api/course/learning
-Returns ...
-### Parameters
-none
-### Example Request
-```
-GET http://www.memrise.com/api/course/learning/?course_ids[]=8451&course_ids[]=12350&course_ids[]=150701&course_ids[]=242&course_ids[]=983&course_ids[]=1190&course_ids[]=1165&with_progress=true
-```
-### Example Response
-```
-{
-    "courses": [{
-        "photo_small": "http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/course_photos/EM2.png",
-        "description": "Vocabulary from a language school in Hong Kong: http://ecgroup.com.hk/page.php?id=em-course_levels",
-        "photo": "http://static.memrise.com/uploads/course_photos/EM2.png",
-        "num_ready_to_water": 354,
-        "percent_complete": 98,
-        "num_levels": 118,
-        "id": 12350,
-        "num_things": 2572,
-        "num_learners": 44,
-        "name": "Executive Mandarin",
-        "url": "/course/12350/executive-mandarin/",
-        "photo_large": "http://d2rhekw5qr4gcj.cloudfront.net/img/400sqf/from/uploads/course_photos/EM2.png",
-        "price_in_cents": 0,
-        "slug": "executive-mandarin"
-    },
-    ...
-    {
-        "photo_small": "http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/iset_photos/flags-of-the-world-2_120226_2254_47.gif",
-        "description": "Learn the flags of the world.",
-        "photo": "http://static.memrise.com/uploads/iset_photos/flags-of-the-world-2_120226_2254_47.gif",
-        "num_ready_to_water": 30,
-        "percent_complete": 15,
-        "num_levels": 13,
-        "id": 13049,
-        "num_things": 194,
-        "num_learners": 653,
-        "name": "Flags of the World",
-        "url": "/course/13049/flags-of-the-world-3/",
-        "photo_large": "http://d2rhekw5qr4gcj.cloudfront.net/img/400sqf/from/uploads/iset_photos/flags-of-the-world-2_120226_2254_47.gif",
-        "price_in_cents": 0,
-        "slug": "flags-of-the-world-3"
-    }]
-}
-```
-## /api/category/learning
-Returns ...
-### Parameters
-none
-### Example Request
-```
-GET http://www.memrise.com/api/category/learning/?with_num_ready_to_water=true
-```
-### Example Response
-```
-{
-    "categories": [{
-        "index": 979,
-        "name": "Cantonese",
-        "num_courses": 2,
-        "photo": "http://static.memrise.com/uploads/category_photos/DemoFlags-01.png",
-        "slug": "cantonese",
-        "parent_id": 612,
-        "num_ready_to_water": 55,
-        "id": 548
-    },
-    ...
-    {
-        "index": 1045,
-        "name": "Russian",
-        "num_courses": 1,
-        "photo": "http://static.memrise.com/uploads/language_photos/DemoFlags-20_copy.png",
-        "slug": "russian",
-        "parent_id": 584,
-        "num_ready_to_water": 27,
-        "id": 10
-    }]
-}
-```
-## /ajax/leaderboard/mempals
-Returns ...
-### Parameters
-none
-### Example Request
-```
-GET http://www.memrise.com/ajax/leaderboard/mempals/?how_many=50&row_template=full&period=week
-```
-### Example Response
-```
-{
-    "rendered": "... LOTS OF HTML ...",
-    "success": true
 }
 ```
