@@ -1025,25 +1025,98 @@ GET http://www.memrise.com/api/pool/get/?pool_id=13535
     }
 }
 ```
-## /
+## /api/course/learning
 Returns ...
 ### Parameters
 none
 ### Example Request
 ```
-GET http://www.memrise.com/
+GET http://www.memrise.com/api/course/learning/?course_ids[]=8451&course_ids[]=12350&course_ids[]=150701&course_ids[]=242&course_ids[]=983&course_ids[]=1190&course_ids[]=1165&with_progress=true
 ```
 ### Example Response
 ```
+{
+    "courses": [{
+        "photo_small": "http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/course_photos/EM2.png",
+        "description": "Vocabulary from a language school in Hong Kong: http://ecgroup.com.hk/page.php?id=em-course_levels",
+        "photo": "http://static.memrise.com/uploads/course_photos/EM2.png",
+        "num_ready_to_water": 354,
+        "percent_complete": 98,
+        "num_levels": 118,
+        "id": 12350,
+        "num_things": 2572,
+        "num_learners": 44,
+        "name": "Executive Mandarin",
+        "url": "/course/12350/executive-mandarin/",
+        "photo_large": "http://d2rhekw5qr4gcj.cloudfront.net/img/400sqf/from/uploads/course_photos/EM2.png",
+        "price_in_cents": 0,
+        "slug": "executive-mandarin"
+    },
+    ...
+    {
+        "photo_small": "http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/iset_photos/flags-of-the-world-2_120226_2254_47.gif",
+        "description": "Learn the flags of the world.",
+        "photo": "http://static.memrise.com/uploads/iset_photos/flags-of-the-world-2_120226_2254_47.gif",
+        "num_ready_to_water": 30,
+        "percent_complete": 15,
+        "num_levels": 13,
+        "id": 13049,
+        "num_things": 194,
+        "num_learners": 653,
+        "name": "Flags of the World",
+        "url": "/course/13049/flags-of-the-world-3/",
+        "photo_large": "http://d2rhekw5qr4gcj.cloudfront.net/img/400sqf/from/uploads/iset_photos/flags-of-the-world-2_120226_2254_47.gif",
+        "price_in_cents": 0,
+        "slug": "flags-of-the-world-3"
+    }]
+}
 ```
-## /
+## /api/category/learning
 Returns ...
 ### Parameters
 none
 ### Example Request
 ```
-GET http://www.memrise.com/
+GET http://www.memrise.com/api/category/learning/?with_num_ready_to_water=true
 ```
 ### Example Response
 ```
+{
+    "categories": [{
+        "index": 979,
+        "name": "Cantonese",
+        "num_courses": 2,
+        "photo": "http://static.memrise.com/uploads/category_photos/DemoFlags-01.png",
+        "slug": "cantonese",
+        "parent_id": 612,
+        "num_ready_to_water": 55,
+        "id": 548
+    },
+    ...
+    {
+        "index": 1045,
+        "name": "Russian",
+        "num_courses": 1,
+        "photo": "http://static.memrise.com/uploads/language_photos/DemoFlags-20_copy.png",
+        "slug": "russian",
+        "parent_id": 584,
+        "num_ready_to_water": 27,
+        "id": 10
+    }]
+}
+```
+## /ajax/leaderboard/mempals
+Returns ...
+### Parameters
+none
+### Example Request
+```
+GET http://www.memrise.com/ajax/leaderboard/mempals/?how_many=50&row_template=full&period=week
+```
+### Example Response
+```
+{
+    "rendered": "... LOTS OF HTML ...",
+    "success": true
+}
 ```
