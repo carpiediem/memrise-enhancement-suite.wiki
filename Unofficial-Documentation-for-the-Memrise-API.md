@@ -787,11 +787,11 @@ GET http://www.memrise.com/ajax/metrics/fancy_tests_graph/
 }
 ```
 ## /ajax/session
-Returns ...
+Returns information needed to render & execute a watering or growing session.
 ### Parameters
-session_slug - A string specifying the type of session to be executed (e.g. grow, water_level, water_course, water_category)
-course_id - the integer corresponding with a specific Memrise course (only for grow, water_level, & water_course sessions)
-level_index - the integer corresponding with a specific level in the course (only for grow & water_level sessions)
+session_slug - A string specifying the type of session to be executed (e.g. grow, water_level, water_course, water_category, review)
+course_id - the integer corresponding with a specific Memrise course (only for grow, water_level, water_course, & review sessions)
+level_index - the integer corresponding with a specific level in the course (only for grow, water_level, & review sessions)
 target_slug - a string specifying a category to be tested (only for water_category sessions)
 ### Example Request
 ```
@@ -902,12 +902,12 @@ course_id:12350
 }
 ```
 ## /api/mem/choose
-Changes the mem assigned to a particular thing for the current user
+Changes the mem assigned to a particular thing for the current user.
 ### Parameters
-thing_id - 
-column_a - 
-column_b - 
-mem_id - 
+thing_id - an integer representing a specific thing in the Memrise database that the mem should be associated with
+column_a - an integer representing the column in the current pool used for question responses
+column_b - an integer representing the column in the current pool used for question prompts
+mem_id - an integer representing the specific mem chosen by the current user
 ### Example Request
 ```
 POST http://www.memrise.com/api/mem/choose/
@@ -960,9 +960,11 @@ mem_id:84882
 }
 ```
 ## /ajax/session_end
-Returns ...
+Submits the number of points earned by the current user in the session that just finished & returns information for the button to be displayed in the end of session box.
 ### Parameters
-none
+session_params - A JSON object specifying the course and session type
+total_points - an integer representing the number of normal points earned
+accuracy_bonus - an integer representing the number of bonus points earned
 ### Example Request
 ```
 POST http://www.memrise.com/ajax/session_end/
