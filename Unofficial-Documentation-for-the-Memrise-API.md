@@ -30,6 +30,9 @@ Making Changes to Memrise:
 * [/api/garden/register](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#apigardenregister)
 * [/api/mem/choose](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#apimemchoose)
 * [/ajax/session_end](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#ajaxsession_end)
+* /ajax/premium/ignore_difficult_item/ TBD
+* /ajax/premium/toggle_star_item/ TBD
+* /api/thinguser/ignore/ TBD
 
 ## /api/pool/get
 Returns information about a specific database of things (e.g. a language).
@@ -790,7 +793,7 @@ GET http://www.memrise.com/ajax/metrics/fancy_tests_graph/
 ## /ajax/session
 Returns information needed to render & execute a watering or growing session.
 ### Parameters
-session_slug - A string specifying the type of session to be executed (e.g. grow, water_level, water_course, water_category, review)
+session_slug - A string specifying the type of session to be executed (e.g. grow, water_level, water_course, water_category, review, review_difficult_things)
 course_id - the integer corresponding with a specific Memrise course (only for grow, water_level, water_course, & review sessions)
 level_index - the integer corresponding with a specific level in the course (only for grow, water_level, & review sessions)
 target_slug - a string specifying a category to be tested (only for water_category sessions)
