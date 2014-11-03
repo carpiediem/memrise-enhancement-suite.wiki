@@ -445,10 +445,27 @@ GET http://www.memrise.com/api/mem/get_many_for_thing/?thing_id=5530669&column_a
     }]
 }
 ```
+## /ajax/browse/
+### Parameters
+
+### Example Request
+```
+http://www.memrise.com/ajax/browse/?q=language&sort=featured&s_cat=english&page=2
+```
+### Example Response
+```
+{
+    "content": ... STRING OF HTML ...,
+    "has_next": true,
+    "page": 2,
+    "success": true
+}
+```
 ## /api/course/learning
 Returns details for an array of Memrise courses.  The IDs usually correspond to the courses in which the current user is enrolled.
 ### Parameters
 course_ids[] - integers representing specific courses (optional; if none are listed, then all of the current user's courses are returned)
+
 with_progress - a boolean value that controls whether or not progress statistics for the current user are included in the response (default: false)
 ### Example Request
 ```
