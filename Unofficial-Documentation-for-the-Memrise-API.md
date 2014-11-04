@@ -765,7 +765,7 @@ GET http://www.memrise.com/ajax/metrics/ltm_graph/?course_id=0
 }
 ```
 ## /ajax/metrics/fancy_tests_graph
-Returns data necessary to draw the ["Last 10,000 tests shown by Time of Day" graph](http://static.memrise.com/uploads/discuss/6071818000141023203450.png).  This is meant to be a Premium feature, but the API is actually accessible to all Memrise users.  The full response includes a 96-element array with statistics fit into 5-minute intervals.
+Returns data necessary to draw the ["Last 10,000 tests shown by Time of Day" graph](http://static.memrise.com/uploads/discuss/6071818000141023203450.png).  This is meant to be a Premium feature, but the API is actually accessible to all Memrise users.  The full response includes a 96-element array with statistics fit into 15-minute intervals.  Each element says how many questions were answered at that time of day (correctly, partially correctly, and incorrectly) and average amount of time (in seconds) that you spent thinking about each question (again, broken down by the correctness of the answer).
 ### Parameters
 none
 ### Example Request
