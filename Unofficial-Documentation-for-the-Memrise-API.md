@@ -322,7 +322,7 @@ GET http://www.memrise.com/api/thing/get/?thing_id=5530602
 }
 ```
 ## /api/user/get
-Returns information about a specific Memrise user.  This endpoint is a minor security breach, since it displays email addresses that would normally be hidden.
+Returns information about a specific Memrise user.
 ### Parameters
 user_id - an integer representing a specific user
 with_leaderboard - a boolean value that controls whether or not the number of points earned by the user is included in the response
@@ -347,7 +347,7 @@ GET http://www.memrise.com/api/user/get/?user_id=32&with_leaderboard=true
         "id": 32,
         "url": "/user/BenWhately/",
         "photo_large": "http://d2rhekw5qr4gcj.cloudfront.net/img/400sqf/from/uploads/profiles/benwhately_121214_1713_55.png",
-        "email": "ben@memrise.com",
+        "email": null,
         "leaderboard_name": "BenWhately",
         "num_following": 23,
         "leaderboard": {
