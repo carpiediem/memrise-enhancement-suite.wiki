@@ -11,6 +11,7 @@ Publicly-Available Data:
 * [/api/mem/get](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#apimemget)
 * [/api/mem/get_many_for_thing](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#apimemget_many_for_thing)
 * /ajax/browse/ (TBD)
+* /ajax/leaderboard/course/*/
 
 User-Specific Statistics:
 * [/api/course/learning](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#apicourselearning)
@@ -458,6 +459,20 @@ http://www.memrise.com/ajax/browse/?q=language&sort=featured&s_cat=english&page=
     "content": ... STRING OF HTML ...,
     "has_next": true,
     "page": 2,
+    "success": true
+}
+```
+## /ajax/leaderboard/course/*/
+### Parameters
+
+### Example Request
+```
+GET http://www.memrise.com/ajax/leaderboard/course/77958/?how_many=150&row_template=full&period=alltime&_=1415158106661
+```
+### Example Response
+```
+{
+    "rendered": ... STRING OF HTML ...,
     "success": true
 }
 ```
