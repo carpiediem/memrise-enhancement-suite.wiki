@@ -16,6 +16,7 @@ Publicly-Available Data:
 User-Specific Statistics:
 * [/api/course/learning](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#apicourselearning)
 * [/api/category/learning](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#apicategorylearning)
+* /ajax/pool/search
 * [/ajax/user/mempals_following](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#ajaxusermempals_following)
 * [/ajax/leaderboard/mempals](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#ajaxleaderboardmempals)
 * [/ajax/level/editing_html](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#ajaxlevelediting_html)
@@ -556,6 +557,281 @@ GET http://www.memrise.com/api/category/learning/?with_num_ready_to_water=true
         "num_ready_to_water": 27,
         "id": 10
     }]
+}
+```
+## /ajax/pool/search
+Returns an array of things within a target pool that match the search string.
+### Parameters
+pool_id: TBD
+
+original_only: TBD
+
+columns: TBD
+
+exclude_thing_ids: TBD
+### Example Request
+```
+GET http://www.memrise.com/ajax/pool/search/?pool_id=476079&original_only=false&columns=%7B%223%22%3A%22zhang%22%7D&exclude_thing_ids=%5B%2243459459%22%2C%2243459489%22%2C%2243547303%22%2C%2243460300%22%2C%2243547342%22%2C%2243547355%22%2C%2243547371%22%2C%2243547398%22%2C%2243547410%22%2C%2243547773%22%2C%2243454911%22%2C%2243547819%22%2C%2243547425%22%2C%2243547459%22%2C%2243547527%22%2C%2243547727%22%2C%2243454850%22%2C%2243547870%22%5D
+```
+### Example Response
+```
+{
+    "original_things": [{
+        "attributes": {
+            "1": {
+                "val": {}
+            },
+            "2": {
+                "val": "noun"
+            }
+        },
+        "creator_id": null,
+        "id": 13926916,
+        "columns": {
+            "1": {
+                "accepted": ["Zhang "],
+                "alts": [],
+                "typing_corrects": {},
+                "val": "\u9123",
+                "choices": []
+            },
+            "2": {
+                "accepted": [],
+                "alts": [],
+                "typing_corrects": {},
+                "val": "place name",
+                "choices": []
+            },
+            "3": {
+                "accepted": [],
+                "alts": [],
+                "typing_corrects": {},
+                "val": "zhang1",
+                "choices": []
+            },
+            "4": {
+                "accepted": [],
+                "alts": [],
+                "typing_corrects": {},
+                "val": [],
+                "choices": []
+            }
+        },
+        "pool_id": 84724
+    }, {
+        "attributes": {
+            "1": {
+                "val": {}
+            },
+            "2": {
+                "val": "noun, name"
+            }
+        },
+        "creator_id": null,
+        "id": 13960228,
+        "columns": {
+            "1": {
+                "accepted": ["Zhang "],
+                "alts": [],
+                "typing_corrects": {
+                    "3": ["Zhang ", "\u5f20", "\u9123", "\u7350", "\u748b", "\u87d1", "\u5f70", "\u6f33", "\u5adc", "\u6a1f"]
+                },
+                "val": "\u7ae0",
+                "choices": ["\u87e5", "\u5dfd", "\u8bf4\u9053", "\u8bd5\u5c1d", "\u5e72\u71e5\u5242", "\u62e5\u62a4", "\u8089\u9798", "\u956d\u690d\u5165\u7ba1", "\u6bcd\u83ca\u9187", "\u8102\u819c\u708e"]
+            },
+            "2": {
+                "accepted": [],
+                "alts": [],
+                "typing_corrects": {
+                    "3": ["river deer", "husbands parent", "place name", "cockroach", "manifest", "to stretch", "camphor", "ancient stone ornament", "name of a river"]
+                },
+                "val": "chapter",
+                "choices": ["salacetos", "scape", "buttstrap", "memorytron", "bearder", "to call", "makecurve", "Lujiang", "clever", "to clutch"]
+            },
+            "3": {
+                "accepted": [],
+                "alts": [],
+                "typing_corrects": {},
+                "val": "zhang1",
+                "choices": ["bang3", "ye4", "xiong1", "yin3 jiu3", "dang3 yu3", "ji2 zhi4", "cha2 yu2", "ni4 gu3", "mai4 er3 deng1 ne5", "mao2 pi2 wen2"]
+            },
+            "4": {
+                "accepted": [],
+                "alts": [],
+                "typing_corrects": {},
+                "val": [{
+                    "url": "http://static.memrise.com/uploads/audio/13110807185834_75371_6ecb8.mp3",
+                    "id": 1
+                }],
+                "choices": [{
+                    "url": "http://static.memrise.com.s3.amazonaws.com/uploads/audio/13110807190004_72902_c4a79.mp3",
+                    "id": 1
+                }]
+            }
+        },
+        "pool_id": 84724
+    }],
+    "things": [{
+        "attributes": {
+            "1": {
+                "val": {
+                    "moderated": "130315_1731_59"
+                }
+            },
+            "2": {
+                "val": "noun"
+            }
+        },
+        "creator_id": 31715,
+        "id": 43454932,
+        "columns": {
+            "1": {
+                "accepted": [],
+                "alts": [],
+                "typing_corrects": {
+                    "2": ["\u4f09", "\u592b", "\u8001\u516c"]
+                },
+                "val": "\u4e08\u592b",
+                "choices": ["\u4e2d\u79cb\u8282", "\u5b57\u5178", "\u8fdb\u6b65", "\u53d4\u53d4", "\u76d2", "\u897f\u96c5\u56fe", "\u670b\u53cb", "\u70ed\u95f9", "\u5357\u975e", "\u4ee5\u4e3a"]
+            },
+            "2": {
+                "accepted": [],
+                "alts": [],
+                "typing_corrects": {},
+                "val": "husband",
+                "choices": ["to send", "continuous", "experience", "coach", "the same", "main", "to think", "Malaysia", "angry", "only just"]
+            },
+            "3": {
+                "accepted": [],
+                "alts": [],
+                "typing_corrects": {
+                    "2": ["lao3 gong1", "kang4", "fu1"]
+                },
+                "val": "zhang4 fu5",
+                "choices": ["zhao4 gu5", "sheng1 qi4", "feng1 fu4", "yue1 hui4", "kan4 qi3 lai2", "cong2 bu4", "nan2 fei1", "bu4 men2", "pu3 tong1", "fen1 gong1 si1"]
+            },
+            "4": {
+                "accepted": [],
+                "alts": [],
+                "typing_corrects": {},
+                "val": [{
+                    "url": "http://static.memrise.com/uploads/audio/13110807185835_15610_659a5.mp3",
+                    "id": 1
+                }, {
+                    "url": "http://static.memrise.com/uploads/audio/32000101209113940.mp3",
+                    "id": 2
+                }, {
+                    "url": "uploads/things/audio/13999526_1364230554101.mp3",
+                    "id": 3
+                }],
+                "choices": [{
+                    "url": "http://static.memrise.com/uploads/audio/32000101211164404.mp3",
+                    "id": 1
+                }, {
+                    "url": "http://static.memrise.com/uploads/audio/13110807183714_16142_2a504.mp3",
+                    "id": 1
+                }, {
+                    "url": "http://static.memrise.com/uploads/audio/32000101209111036.mp3",
+                    "id": 1
+                }, {
+                    "url": "http://static.memrise.com/uploads/audio/13110807184509_26748_2897b.mp3",
+                    "id": 1
+                }, {
+                    "url": "uploads/things/audio/43454372_141108_0604_46.mp3",
+                    "id": 1
+                }, {
+                    "url": "uploads/things/audio/43454420_141108_0605_37.mp3",
+                    "id": 1
+                }, {
+                    "url": "http://static.memrise.com/uploads/audio/13110807183111_16040_572f6.mp3",
+                    "id": 1
+                }, {
+                    "url": "http://static.memrise.com/uploads/audio/32000101209132905.mp3",
+                    "id": 1
+                }, {
+                    "url": "http://static.memrise.com/uploads/audio/13110807184508_16212_70bf1.mp3",
+                    "id": 1
+                }, {
+                    "url": "http://static.memrise.com/uploads/audio/32000101209104939.mp3",
+                    "id": 1
+                }]
+            }
+        },
+        "pool_id": 476079
+    }],
+    "pool": {
+        "can_curate": true,
+        "name": "Chinese",
+        "can_moderate": true,
+        "attributes": {
+            "1": {
+                "kind": "json",
+                "show_at_tests": false,
+                "label": "dictionary_meta"
+            },
+            "2": {
+                "kind": "text",
+                "show_at_tests": false,
+                "label": "Part of Speech"
+            }
+        },
+        "id": 476079,
+        "columns": {
+            "1": {
+                "kind": "text",
+                "typing_disabled": true,
+                "typing_strict": false,
+                "label": "Chinese",
+                "always_show": false,
+                "classes": [],
+                "keyboard": "",
+                "tapping_disabled": false
+            },
+            "2": {
+                "kind": "text",
+                "typing_disabled": false,
+                "typing_strict": false,
+                "label": "English",
+                "always_show": false,
+                "classes": [],
+                "keyboard": "",
+                "tapping_disabled": false
+            },
+            "3": {
+                "kind": "text",
+                "typing_disabled": false,
+                "typing_strict": false,
+                "label": "Pinyin",
+                "always_show": false,
+                "classes": [],
+                "keyboard": "",
+                "tapping_disabled": false
+            },
+            "4": {
+                "kind": "audio",
+                "typing_disabled": false,
+                "typing_strict": false,
+                "label": "Audio",
+                "always_show": false,
+                "classes": [],
+                "keyboard": "",
+                "tapping_disabled": false
+            }
+        }
+    },
+    "success": true,
+    "mapping": {
+        "attributes": {
+            "1": 1,
+            "2": 2
+        },
+        "columns": {
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 4
+        }
+    }
 }
 ```
 ## /ajax/user/mempals_following
