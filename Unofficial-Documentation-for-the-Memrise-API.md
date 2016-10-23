@@ -4,7 +4,6 @@ The Memrise API was designed for internal use only.  It currently has no limitat
 # Endpoints
 Publicly-Available Data:
 * [/api/pool/get](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#apipoolget)
-* [/api/course/get](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#apicourseget)
 * [/api/level/get](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#apilevelget)
 * [/api/thing/get](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#apithingget)
 * [/api/user/get](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#apiuserget)
@@ -35,6 +34,9 @@ Making Changes to Memrise:
 * /ajax/premium/ignore_difficult_item/ TBD
 * /ajax/premium/toggle_star_item/ TBD
 * /api/thinguser/ignore/ TBD
+
+Defunct:
+* [/api/course/get](https://github.com/carpiediem/memrise-enhancement-suite/wiki/Unofficial-Documentation-for-the-Memrise-API#apicourseget)
 
 ## /api/pool/get
 Returns information about a specific database of things (e.g. a language).
@@ -105,73 +107,6 @@ GET http://www.memrise.com/api/pool/get/?pool_id=13535
                 "keyboard": "",
                 "tapping_disabled": false
             }
-        }
-    }
-}
-```
-## /api/course/get
-Returns information about a specific course.
-### Parameters
-course_id - an integer representing a specific Memrise course
-### Example Request
-```
-GET http://www.memrise.com/api/course/get/?course_id=12350
-```
-### Example Response
-```
-{
-    "course": {
-        "photo_small": "http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/course_photos/EM2.png",
-        "description": "Vocabulary from a language school in Hong Kong: http://ecgroup.com.hk/page.php?id=em-course_levels",
-        "creator": {...},
-        "photo": "http://static.memrise.com/uploads/course_photos/EM2.png",
-        "levels": [{
-            "index": 1,
-            "kind": 1,
-            "title": "B1L1 Voc. (Translation)",
-            "url": "/course/12350/executive-mandarin/1/",
-            "pool_id": 13535,
-            "column_b": 1,
-            "column_a": 2,
-            "course_id": 12350,
-            "id": 128791
-        },
-        ...
-        {
-            "index": 118,
-            "kind": 1,
-            "title": "B3L8 (Pronunciation)",
-            "url": "/course/12350/executive-mandarin/118/",
-            "pool_id": 13535,
-            "column_b": 1,
-            "column_a": 2,
-            "course_id": 12350,
-            "id": 1897782
-        }],
-        "num_levels": 118,
-        "id": 12350,
-        "num_things": 2572,
-        "target": {
-            "index": 1044,
-            "name": "Chinese",
-            "photo": "http://static.memrise.com/uploads/category_photos/DemoFlags-01.png",
-            "slug": "chinese-4",
-            "parent_id": 612,
-            "id": 547
-        },
-        "num_learners": 44,
-        "name": "Executive Mandarin",
-        "url": "/course/12350/executive-mandarin/",
-        "photo_large": "http://d2rhekw5qr4gcj.cloudfront.net/img/400sqf/from/uploads/course_photos/EM2.png",
-        "price_in_cents": 0,
-        "slug": "executive-mandarin",
-        "source": {
-            "index": 1051,
-            "name": "English",
-            "photo": "http://static.memrise.com/uploads/language_photos/Flags_EnglandUSA.png",
-            "slug": "english",
-            "parent_id": 578,
-            "id": 6
         }
     }
 }
@@ -1293,5 +1228,76 @@ accuracy_bonus:108
         "activity": "water"
     },
     "recorded": true
+}
+```
+
+
+
+
+## /api/course/get
+[NO LONGER WORKING] Returns information about a specific course.
+### Parameters
+course_id - an integer representing a specific Memrise course
+### Example Request
+```
+GET http://www.memrise.com/api/course/get/?course_id=12350
+```
+### Example Response
+```
+{
+    "course": {
+        "photo_small": "http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/course_photos/EM2.png",
+        "description": "Vocabulary from a language school in Hong Kong: http://ecgroup.com.hk/page.php?id=em-course_levels",
+        "creator": {...},
+        "photo": "http://static.memrise.com/uploads/course_photos/EM2.png",
+        "levels": [{
+            "index": 1,
+            "kind": 1,
+            "title": "B1L1 Voc. (Translation)",
+            "url": "/course/12350/executive-mandarin/1/",
+            "pool_id": 13535,
+            "column_b": 1,
+            "column_a": 2,
+            "course_id": 12350,
+            "id": 128791
+        },
+        ...
+        {
+            "index": 118,
+            "kind": 1,
+            "title": "B3L8 (Pronunciation)",
+            "url": "/course/12350/executive-mandarin/118/",
+            "pool_id": 13535,
+            "column_b": 1,
+            "column_a": 2,
+            "course_id": 12350,
+            "id": 1897782
+        }],
+        "num_levels": 118,
+        "id": 12350,
+        "num_things": 2572,
+        "target": {
+            "index": 1044,
+            "name": "Chinese",
+            "photo": "http://static.memrise.com/uploads/category_photos/DemoFlags-01.png",
+            "slug": "chinese-4",
+            "parent_id": 612,
+            "id": 547
+        },
+        "num_learners": 44,
+        "name": "Executive Mandarin",
+        "url": "/course/12350/executive-mandarin/",
+        "photo_large": "http://d2rhekw5qr4gcj.cloudfront.net/img/400sqf/from/uploads/course_photos/EM2.png",
+        "price_in_cents": 0,
+        "slug": "executive-mandarin",
+        "source": {
+            "index": 1051,
+            "name": "English",
+            "photo": "http://static.memrise.com/uploads/language_photos/Flags_EnglandUSA.png",
+            "slug": "english",
+            "parent_id": 578,
+            "id": 6
+        }
+    }
 }
 ```
